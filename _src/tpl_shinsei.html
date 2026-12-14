@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>はじめての、自分の一本。成人式・新社会人の腕時計特集｜腕時計のななぷれ</title>
+<meta name="description" content="成人式や入社式、新生活にぴったりの腕時計を予算別にご紹介。セイコー、シチズン、カシオ、ハミルトンなど、スーツに合う一本を腕時計のななぷれから。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   はじめての、自分の一本。 成人式・新社会人の腕時計特集 2027
+   ／ 腕時計のななぷれ
+   ・色はすべて :root のトークンで管理
+   ・商品の差し替えは gen_shinsei.py の CH 配列で行う
+   ========================================================= */
+:root{
+  --paper:#F5F3EE;      /* 生成り（ページ地色） */
+  --paper-deep:#EAE6DD;
+  --white:#FFFFFF;
+  --navy:#1B2740;       /* スーツの濃紺 */
+  --navy-2:#27365A;
+  --gold:#A9874F;       /* 金（アクセント） */
+  --gold-lt:#D8BE8C;
+  --sakura:#E8CFCB;     /* 春の桜色（ほんの少し） */
+  --ink:#22252B;
+  --muted:#6E6A64;
+  --line:#D9D3C7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.sp{display:none}
+.en{font-family:"Jost",sans-serif;letter-spacing:.12em}
+
+/* ピンストライプ（スーツ地のような細い縦線） */
+.stripe{
+  background-color:var(--navy);
+  background-image:repeating-linear-gradient(90deg,transparent 0 13px,rgba(216,190,140,.55) 13px 14px);
+}
+
+/* ---------------- FV ---------------- */
+.fv{position:relative;overflow:hidden}
+.fv-inner{
+  max-width:1280px;margin:0 auto;min-height:min(100vh,860px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center;
+  padding:96px 56px 88px;
+}
+.fv-shop{position:absolute;top:28px;left:56px;font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.fv-label{font-size:15px;letter-spacing:.32em;color:var(--gold);margin-bottom:24px;font-weight:500}
+.fv-title{font-weight:900;font-size:clamp(38px,3.8vw,58px);line-height:1.4;letter-spacing:.04em;color:var(--navy)}
+.fv-title .ln{display:block;white-space:nowrap}
+.fv-title .small{display:block;font-size:.4em;letter-spacing:.14em;margin-top:20px;font-weight:500;color:var(--ink)}
+.fv-lead{margin-top:36px;font-size:17px;line-height:2.1;max-width:30em}
+.fv-index{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line)}
+.fv-index a{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:500;transition:color .2s}
+.fv-index .num{font-family:"Jost",sans-serif;font-size:22px;color:var(--gold);width:30px}
+.fv-index a:hover{color:var(--gold)}
+.fv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fv-grid a{display:block;background:var(--white);overflow:hidden;aspect-ratio:1/1}
+.fv-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fv-grid a:hover img{transform:scale(1.04)}
+.fv-band{height:18px;margin-top:12px}
+.fv-caption{margin-top:12px;font-size:12px;color:var(--muted);text-align:right}
+
+/* ---------------- イントロ ---------------- */
+.intro{max-width:1120px;margin:0 auto;padding:120px 56px 100px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+.intro-label{font-size:14px;letter-spacing:.24em;color:var(--muted);padding-top:12px}
+.intro-text{font-size:clamp(24px,2.8vw,36px);font-weight:700;line-height:1.85;color:var(--navy)}
+.intro-text em{font-style:normal;background:linear-gradient(transparent 68%,var(--sakura) 68%)}
+.intro-sub{margin-top:32px;font-size:16px;max-width:38em}
+
+/* ---------------- 選び方 ---------------- */
+.howto{background:var(--white);padding:110px 56px 120px}
+.howto-inner{max-width:1120px;margin:0 auto}
+.sec-kicker{font-size:14px;letter-spacing:.24em;color:var(--gold);font-weight:500;margin-bottom:10px}
+.sec-title{font-weight:700;font-size:clamp(28px,3.2vw,42px);line-height:1.5;color:var(--navy)}
+.sec-lead{margin-top:14px;font-size:16px;max-width:40em}
+.points{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.point-box{padding:36px 32px 8px 0}
+.point-box + .point-box{padding-left:32px;border-left:1px solid var(--line)}
+.point-box .pn{font-family:"Jost",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.point-box h3{font-size:22px;line-height:1.5;color:var(--navy);margin:8px 0 14px}
+.point-box p{font-size:15px;line-height:1.95}
+.point-box .mark{background:linear-gradient(transparent 64%,var(--sakura) 64%);font-weight:500}
+/* 文字盤の色見本（情報なのでボタンに見せない） */
+.dials{display:flex;gap:18px;margin-top:20px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dial i{display:block;width:46px;height:46px;border-radius:50%;border:5px solid #C9C9CC}
+.dial.w i{background:#FAFAF7}
+.dial.b i{background:#1D1E22}
+.dial.n i{background:#22345E}
+
+/* ---------------- 章（共通） ---------------- */
+.chapter{padding:110px 0 130px;position:relative}
+.chapter + .chapter{border-top:1px solid var(--line)}
+.ch-inner{max-width:1200px;margin:0 auto;padding:0 56px}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;margin-bottom:64px}
+.ch-num{font-weight:300;font-size:clamp(96px,11vw,150px);line-height:.8;color:var(--gold);letter-spacing:0}
+.ch-kicker{font-size:15px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px;font-weight:500}
+.ch-title{font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.45;color:var(--navy)}
+.ch-lead{margin-top:16px;font-size:16px;max-width:40em}
+
+.hero-item{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;margin-bottom:80px}
+.hero-item.reverse{grid-template-columns:1fr 1.05fr}
+.hero-item.reverse .hero-photo{order:2}
+.hero-photo{display:block;background:var(--white);overflow:hidden}
+.hero-photo img{width:100%;transition:transform .6s}
+.hero-photo:hover img{transform:scale(1.03)}
+.hero-body .pick{font-size:12px;letter-spacing:.2em;font-weight:500;color:var(--gold);margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--gold);display:inline-flex;gap:14px}
+.hero-body .pick span{color:var(--muted)}
+.hero-body .brand{font-size:14px;letter-spacing:.18em;color:var(--muted)}
+.hero-body .name{font-size:26px;font-weight:700;line-height:1.5;margin:6px 0 22px;color:var(--navy)}
+.hero-body .copy{font-size:16px;line-height:2}
+.hero-body .tip{margin-top:24px;padding:16px 0 16px 20px;border-left:3px solid var(--gold);font-size:15px;line-height:1.9}
+.hero-body .tip b{display:block;font-family:"Jost",sans-serif;font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:2px;font-weight:500}
+.price{font-family:"Jost",sans-serif;font-size:32px;font-weight:400;margin-top:24px;letter-spacing:.02em}
+.price small{font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:400;margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:16px 34px;background:var(--navy);color:var(--white);font-size:15px;font-weight:500;letter-spacing:.08em;transition:background .25s}
+.btn::after{content:"";width:22px;height:1px;background:currentColor;transition:width .25s}
+.btn:hover{background:var(--gold)}
+.btn:hover::after{width:32px}
+
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px}
+.item{display:flex;flex-direction:column}
+.item .ph{position:relative;background:var(--white);margin-bottom:14px;overflow:hidden;aspect-ratio:1/1}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.item:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;left:0;top:0;font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.16em;padding:3px 10px;color:var(--white)}
+.tag-men{background:var(--navy)}
+.tag-ladies{background:#B98580}
+.item .brand{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.nw{white-space:nowrap}
+.item .name{font-size:15px;font-weight:500;line-height:1.6;margin:2px 0 6px}
+.item .point{font-size:13px;line-height:1.8;color:var(--muted);flex:1}
+.item .p{font-family:"Jost",sans-serif;font-size:21px;font-weight:400;margin-top:8px;letter-spacing:.02em}
+.item .p small{font-family:"Noto Sans JP",sans-serif;font-size:12px;margin-left:2px}
+.item:hover .name{color:var(--gold)}
+
+/* 章04：濃紺 */
+.chapter.dark{background:var(--navy);color:#EEEAE2;border-top:none}
+.chapter.dark .ch-title,.chapter.dark .hero-body .name{color:#F7F3EC}
+.chapter.dark .ch-num,.chapter.dark .ch-kicker{color:var(--gold-lt)}
+.chapter.dark .ch-lead{color:#E2DCD1}
+.chapter.dark .hero-body .pick{color:var(--gold-lt);border-color:var(--gold-lt)}
+.chapter.dark .hero-body .pick span{color:#B3B9C6}
+.chapter.dark .hero-body .tip{border-color:var(--gold-lt)}
+.chapter.dark .hero-body .tip b{color:var(--gold-lt)}
+.chapter.dark .hero-body .brand,.chapter.dark .item .brand,.chapter.dark .item .point{color:#B3B9C6}
+.chapter.dark .price,.chapter.dark .item .p{color:#F7F3EC}
+.chapter.dark .btn{background:var(--gold-lt);color:var(--navy)}
+.chapter.dark .btn:hover{background:#E8D3A8}
+.chapter.dark .tag-men{background:var(--gold);}
+.chapter.dark .item:hover .name{color:var(--gold-lt)}
+
+/* 贈る人へ */
+.gift{max-width:1120px;margin:0 auto;padding:120px 56px 40px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.gift-list{border-top:1px solid var(--line)}
+.gift-list dl{display:grid;grid-template-columns:7em 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gift-list dt{font-weight:700;color:var(--navy)}
+
+/* ブランドから探す */
+.brands{max-width:1200px;margin:0 auto;padding:100px 56px 110px}
+.brand-list{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.brand-list a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:92px;padding:16px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.45);position:relative;transition:background .2s,color .2s}
+.brand-list a .en{font-size:15px;font-weight:500;letter-spacing:.08em}
+.brand-list a small{font-size:12px;color:var(--muted)}
+.brand-list a::after{content:"";position:absolute;right:20px;top:50%;width:14px;height:1px;background:var(--gold);transition:width .25s}
+.brand-list a:hover{background:var(--white);color:var(--gold)}
+.brand-list a:hover::after{width:22px}
+.all-link{display:flex;justify-content:center;align-items:center;gap:14px;margin:48px auto 0;max-width:420px;padding:20px;background:var(--navy);color:var(--white);font-weight:700;font-size:16px;letter-spacing:.08em;transition:background .25s}
+.all-link::after{content:"";width:22px;height:1px;background:currentColor}
+.all-link:hover{background:var(--gold)}
+
+/* まとめ */
+.closing{background:var(--white);padding:0 56px 90px}
+.closing .stripe{height:20px;margin:0 -56px 96px}
+.closing-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end}
+.closing-title{font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--navy);line-height:1.6}
+.closing p{margin-top:22px;font-size:15px}
+.closing-links{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.closing-links a{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+.closing-links a::after{content:"";width:22px;height:1px;background:var(--gold);transition:width .25s}
+.closing-links a:hover{color:var(--gold)}
+.closing-links a:hover::after{width:40px}
+.note{max-width:1120px;margin:56px auto 0;font-size:12px;color:var(--muted);line-height:1.8}
+
+/* 表示アニメーション（控えめなフェードのみ） */
+.js .fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.js .fade.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1024px){
+  .items{grid-template-columns:repeat(3,1fr)}
+  .brand-list{grid-template-columns:repeat(3,1fr)}
+}
+
+/* =========================================================
+   スマホ
+   ========================================================= */
+@media (max-width:768px){
+  body{font-size:15px}
+  .pc{display:none}
+  .sp{display:inline}
+
+  .fv-inner{display:flex;flex-direction:column;min-height:auto;padding:0 0 64px;gap:0}
+  .fv-shop{position:static;padding:14px 16px;font-size:12px;letter-spacing:.1em}
+  .fv-visual{width:100%;order:1}
+  .fv-text{order:2;padding:44px 20px 0}
+  .fv-grid{gap:4px}
+  .fv-band{margin-top:4px;height:14px}
+  .fv-caption{display:none}
+  .fv-label{font-size:12px;margin-bottom:16px}
+  .fv-title{font-size:34px;line-height:1.45}
+  .fv-title .small{font-size:16px;margin-top:14px}
+  .fv-lead{margin-top:24px;font-size:15px;line-height:2}
+  .fv-index{grid-template-columns:1fr;margin-top:32px}
+
+  .intro{grid-template-columns:1fr;gap:14px;padding:80px 20px 72px}
+  .intro-label{padding-top:0;font-size:12px}
+  .intro-text{font-size:22px}
+  .intro-sub{margin-top:24px;font-size:15px}
+
+  .howto{padding:72px 20px 80px}
+  .sec-title{font-size:25px}
+  .sec-lead{font-size:15px}
+  .points{grid-template-columns:1fr;margin-top:36px}
+  .point-box,.point-box + .point-box{padding:28px 0 28px;border-left:none;border-bottom:1px solid var(--line)}
+  .point-box h3{font-size:19px}
+
+  .chapter{padding:72px 0 88px}
+  .ch-inner{padding:0 20px}
+  .ch-head{grid-template-columns:1fr;gap:6px;margin-bottom:36px}
+  .ch-num{font-size:80px}
+  .ch-kicker{font-size:13px}
+  .ch-title{font-size:26px}
+  .ch-lead{font-size:15px}
+  .hero-item,.hero-item.reverse{grid-template-columns:1fr;gap:24px;margin-bottom:56px}
+  .hero-item.reverse .hero-photo{order:0}
+  .hero-photo{margin:0 -20px}
+  .hero-body .name{font-size:21px;margin:4px 0 14px}
+  .hero-body .copy{font-size:15px}
+  .price{font-size:28px;margin-top:18px}
+  .btn{display:flex;justify-content:center;width:100%;padding:18px 20px}
+  .items{grid-template-columns:1fr 1fr;gap:28px 14px}
+  .item .name{font-size:14px}
+  .item .point{font-size:12px}
+  .item .p{font-size:19px}
+
+  .gift{grid-template-columns:1fr;gap:32px;padding:80px 20px 20px}
+  .gift-list dl{grid-template-columns:1fr;gap:4px;font-size:14px}
+  .brands{padding:72px 20px 80px}
+  .brand-list{grid-template-columns:1fr 1fr;margin-top:28px}
+  .brand-list a{min-height:76px;padding:12px 14px}
+  .brand-list a .en{font-size:13px;letter-spacing:.04em;padding-right:18px}
+  .brand-list a::after{right:12px;width:10px}
+  .all-link{margin-top:32px}
+  .closing{padding:0 20px 64px}
+  .closing .stripe{margin:0 -20px 72px;height:14px}
+  .closing-inner{grid-template-columns:1fr;gap:36px}
+  .closing-title{font-size:23px}
+  .note{margin-top:40px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+
+<!-- =================== FV =================== -->
+<header class="fv">
+  <div class="fv-inner">
+    <p class="fv-shop">腕時計のななぷれ<span class="pc"> ／ 2027 SPRING</span></p>
+    <div class="fv-text">
+      <p class="fv-label en">MY FIRST WATCH</p>
+      <h1 class="fv-title">
+        <span class="ln">はじめての、</span><span class="ln">自分の一本。</span>
+        <span class="small">成人式・新社会人の腕時計特集</span>
+      </h1>
+      <p class="fv-lead">
+        二十歳の門出に、入社式の朝に。<br>
+        スーツの袖口からのぞく腕時計は、<br class="sp">ちょっと大人になったしるし。<br>
+        はじめての一本から、<br class="sp">長く使える一本まで、<br>予算ごとにまとめました。
+      </p>
+      <nav class="fv-index" aria-label="このページの目次">
+        <a href="#howto"><span class="num">00</span>腕時計の選び方</a>
+        <a href="#u10k"><span class="num">01</span>1万円まで</a>
+        <a href="#u30k"><span class="num">02</span>1万〜3万円</a>
+        <a href="#u60k"><span class="num">03</span>3万〜6万円</a>
+        <a href="#over60k"><span class="num">04</span>6万円から</a>
+        <a href="#brands"><span class="num">05</span>ブランドから探す</a>
+      </nav>
+    </div>
+    <div class="fv-visual">
+      <div class="fv-grid">
+{{FV}}
+      </div>
+      <div class="fv-band stripe" aria-hidden="true"></div>
+      <p class="fv-caption">SEIKO ／ CITIZEN Kii ／ SEIKO MECHANICAL ／ CITIZEN xC</p>
+    </div>
+  </div>
+</header>
+
+<!-- =================== イントロ =================== -->
+<section class="intro fade">
+  <p class="intro-label en">INTRODUCTION</p>
+  <div>
+    <p class="intro-text">
+      スマホで時間は見られるけれど、<br>
+      <em>腕時計がある手もと</em>は、<br class="sp">きちんと見える。
+    </p>
+    <p class="intro-sub">
+      会議中や面接中、人と話しているときにスマホを取り出すのは、少し気がひけるもの。
+      さっと手もとで時間を確かめられる腕時計は、社会人の心強い味方です。
+      成人のお祝いや就職祝いの贈りものとしても、長く使ってもらえるのがうれしいところ。
+    </p>
+  </div>
+</section>
+
+<!-- =================== 選び方 =================== -->
+<section class="howto" id="howto">
+  <div class="howto-inner">
+    <div class="fade">
+      <p class="sec-kicker en">HOW TO CHOOSE</p>
+      <h2 class="sec-title">スーツに合う一本は、<br class="sp">3つで選ぶ。</h2>
+      <p class="sec-lead">迷ったときは、<br class="sp">この3つを目安にしてみてください。</p>
+    </div>
+    <div class="points fade">
+      <div class="point-box">
+        <p class="pn">POINT 01</p>
+        <h3>文字盤は、<br>白・黒・紺。</h3>
+        <p>スーツやジャケットに合わせやすいのは、落ち着いた色の文字盤。<span class="mark">数字や目盛りがすっきりしたもの</span>を選ぶと、きちんとした印象になります。</p>
+        <div class="dials" aria-hidden="true">
+          <span class="dial w"><i></i>白</span><span class="dial b"><i></i>黒</span><span class="dial n"><i></i>紺</span>
+        </div>
+      </div>
+      <div class="point-box">
+        <p class="pn">POINT 02</p>
+        <h3>ベルトは、<br>メタルか革。</h3>
+        <p>メタルベルトは汗や雨に強く、毎日つけても気をつかいません。革ベルトは、やわらかく上品な印象に。<span class="mark">靴やバッグの色とそろえる</span>と、まとまって見えます。</p>
+      </div>
+      <div class="point-box">
+        <p class="pn">POINT 03</p>
+        <h3>ソーラー・電波なら、<br>手間いらず。</h3>
+        <p>光で充電するソーラーなら、電池交換の手間が少なく、電波時計なら時刻合わせも自動です。<span class="mark">忙しい新生活には、手のかからない一本</span>が便利です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{CHAPTERS}}
+
+<!-- =================== 贈る人へ =================== -->
+<section class="gift fade">
+  <div>
+    <p class="sec-kicker en">FOR GIFT</p>
+    <h2 class="sec-title">お祝いに<br>贈るなら。</h2>
+    <p class="sec-lead">成人のお祝いや就職祝いは、本人が毎日使えるものを。贈る相手やシーンに合わせて、目安にしてください。</p>
+  </div>
+  <div class="gift-list">
+    <dl><dt>成人のお祝い</dt><dd>はじめての一本なら、02の1万〜3万円が選びやすい価格帯。記念に残るものにしたいなら、<br class="sp">03・04の価格帯から。</dd></dl>
+    <dl><dt>就職のお祝い</dt><dd>毎日スーツに合わせるので、ソーラーや電波ソーラーの手間いらずな一本がおすすめです。</dd></dl>
+    <dl><dt>自分へのごほうび</dt><dd>初任給やボーナスで、少し背伸びした一本を。自動巻きは、長く使うほど愛着がわきます。</dd></dl>
+  </div>
+</section>
+
+<!-- =================== ブランドから探す =================== -->
+<section class="brands" id="brands">
+  <div class="fade">
+    <p class="sec-kicker en">BRAND</p>
+    <h2 class="sec-title">ブランドから探す</h2>
+    <p class="sec-lead">気になるブランドがあれば、こちらからどうぞ。</p>
+  </div>
+  <div class="brand-list fade">
+{{BRANDS}}
+  </div>
+  <a class="all-link" href="https://search.rakuten.co.jp/search/mall/?sid=239356">すべての腕時計を見る</a>
+</section>
+
+<!-- =================== まとめ =================== -->
+<footer class="closing">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="closing-inner fade">
+    <div>
+      <p class="closing-title">新しい毎日を、<br>新しい腕時計と。</p>
+      <p>スーツに袖を通す日が、少し楽しみになるように。<br>あなたらしい一本を見つけてください。</p>
+    </div>
+    <nav class="closing-links" aria-label="予算から選ぶ">
+      <a href="#u10k">1万円まで</a>
+      <a href="#u30k">1万〜3万円</a>
+      <a href="#u60k">3万〜6万円</a>
+      <a href="#over60k">6万円から</a>
+    </nav>
+  </div>
+  <p class="note">※価格は2026年12月14日時点の税込価格です。「〜」はモデルや色によって価格が異なる商品です。<br>※在庫には限りがあります。売り切れの場合はご容赦ください。<br>※商品の写真は、実際の色味と多少異なる場合があります。</p>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.fade');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

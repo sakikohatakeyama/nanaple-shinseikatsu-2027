@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<title>はじめての、自分の一本。成人式・新社会人の腕時計特集｜腕時計のななぷれ</title>
+<meta name="description" content="成人式や入社式、新生活にぴったりの腕時計を予算別にご紹介。セイコー、シチズン、カシオ、ハミルトンなど、スーツに合う一本を腕時計のななぷれから。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   はじめての、自分の一本。 成人式・新社会人の腕時計特集 2027
+   ／ 腕時計のななぷれ
+   ・色はすべて :root のトークンで管理
+   ・商品の差し替えは gen_shinsei.py の CH 配列で行う
+   ========================================================= */
+:root{
+  --paper:#F5F3EE;      /* 生成り（ページ地色） */
+  --paper-deep:#EAE6DD;
+  --white:#FFFFFF;
+  --navy:#1B2740;       /* スーツの濃紺 */
+  --navy-2:#27365A;
+  --gold:#A9874F;       /* 金（アクセント） */
+  --gold-lt:#D8BE8C;
+  --sakura:#E8CFCB;     /* 春の桜色（ほんの少し） */
+  --ink:#22252B;
+  --muted:#6E6A64;
+  --line:#D9D3C7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+  font-size:16px;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+.sp{display:none}
+.en{font-family:"Jost",sans-serif;letter-spacing:.12em}
+
+/* ピンストライプ（スーツ地のような細い縦線） */
+.stripe{
+  background-color:var(--navy);
+  background-image:repeating-linear-gradient(90deg,transparent 0 13px,rgba(216,190,140,.55) 13px 14px);
+}
+
+/* ---------------- FV ---------------- */
+.fv{position:relative;overflow:hidden}
+.fv-inner{
+  max-width:1280px;margin:0 auto;min-height:min(100vh,860px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center;
+  padding:96px 56px 88px;
+}
+.fv-shop{position:absolute;top:28px;left:56px;font-size:13px;letter-spacing:.16em;color:var(--muted)}
+.fv-label{font-size:15px;letter-spacing:.32em;color:var(--gold);margin-bottom:24px;font-weight:500}
+.fv-title{font-weight:900;font-size:clamp(38px,3.8vw,58px);line-height:1.4;letter-spacing:.04em;color:var(--navy)}
+.fv-title .ln{display:block;white-space:nowrap}
+.fv-title .small{display:block;font-size:.4em;letter-spacing:.14em;margin-top:20px;font-weight:500;color:var(--ink)}
+.fv-lead{margin-top:36px;font-size:17px;line-height:2.1;max-width:30em}
+.fv-index{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px;border-top:1px solid var(--line)}
+.fv-index a{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:500;transition:color .2s}
+.fv-index .num{font-family:"Jost",sans-serif;font-size:22px;color:var(--gold);width:30px}
+.fv-index a:hover{color:var(--gold)}
+.fv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fv-grid a{display:block;background:var(--white);overflow:hidden;aspect-ratio:1/1}
+.fv-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fv-grid a:hover img{transform:scale(1.04)}
+.fv-band{height:18px;margin-top:12px}
+.fv-caption{margin-top:12px;font-size:12px;color:var(--muted);text-align:right}
+
+/* ---------------- イントロ ---------------- */
+.intro{max-width:1120px;margin:0 auto;padding:120px 56px 100px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+.intro-label{font-size:14px;letter-spacing:.24em;color:var(--muted);padding-top:12px}
+.intro-text{font-size:clamp(24px,2.8vw,36px);font-weight:700;line-height:1.85;color:var(--navy)}
+.intro-text em{font-style:normal;background:linear-gradient(transparent 68%,var(--sakura) 68%)}
+.intro-sub{margin-top:32px;font-size:16px;max-width:38em}
+
+/* ---------------- 選び方 ---------------- */
+.howto{background:var(--white);padding:110px 56px 120px}
+.howto-inner{max-width:1120px;margin:0 auto}
+.sec-kicker{font-size:14px;letter-spacing:.24em;color:var(--gold);font-weight:500;margin-bottom:10px}
+.sec-title{font-weight:700;font-size:clamp(28px,3.2vw,42px);line-height:1.5;color:var(--navy)}
+.sec-lead{margin-top:14px;font-size:16px;max-width:40em}
+.points{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.point-box{padding:36px 32px 8px 0}
+.point-box + .point-box{padding-left:32px;border-left:1px solid var(--line)}
+.point-box .pn{font-family:"Jost",sans-serif;font-size:13px;letter-spacing:.2em;color:var(--gold)}
+.point-box h3{font-size:22px;line-height:1.5;color:var(--navy);margin:8px 0 14px}
+.point-box p{font-size:15px;line-height:1.95}
+.point-box .mark{background:linear-gradient(transparent 64%,var(--sakura) 64%);font-weight:500}
+/* 文字盤の色見本（情報なのでボタンに見せない） */
+.dials{display:flex;gap:18px;margin-top:20px}
+.dial{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.dial i{display:block;width:46px;height:46px;border-radius:50%;border:5px solid #C9C9CC}
+.dial.w i{background:#FAFAF7}
+.dial.b i{background:#1D1E22}
+.dial.n i{background:#22345E}
+
+/* ---------------- 章（共通） ---------------- */
+.chapter{padding:110px 0 130px;position:relative}
+.chapter + .chapter{border-top:1px solid var(--line)}
+.ch-inner{max-width:1200px;margin:0 auto;padding:0 56px}
+.ch-head{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:end;margin-bottom:64px}
+.ch-num{font-weight:300;font-size:clamp(96px,11vw,150px);line-height:.8;color:var(--gold);letter-spacing:0}
+.ch-kicker{font-size:15px;letter-spacing:.2em;color:var(--gold);margin-bottom:10px;font-weight:500}
+.ch-title{font-weight:700;font-size:clamp(30px,3.6vw,48px);line-height:1.45;color:var(--navy)}
+.ch-lead{margin-top:16px;font-size:16px;max-width:40em}
+
+.hero-item{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center;margin-bottom:80px}
+.hero-item.reverse{grid-template-columns:1fr 1.05fr}
+.hero-item.reverse .hero-photo{order:2}
+.hero-photo{display:block;background:var(--white);overflow:hidden}
+.hero-photo img{width:100%;transition:transform .6s}
+.hero-photo:hover img{transform:scale(1.03)}
+.hero-body .pick{font-size:12px;letter-spacing:.2em;font-weight:500;color:var(--gold);margin-bottom:18px;padding-bottom:6px;border-bottom:1px solid var(--gold);display:inline-flex;gap:14px}
+.hero-body .pick span{color:var(--muted)}
+.hero-body .brand{font-size:14px;letter-spacing:.18em;color:var(--muted)}
+.hero-body .name{font-size:26px;font-weight:700;line-height:1.5;margin:6px 0 22px;color:var(--navy)}
+.hero-body .copy{font-size:16px;line-height:2}
+.hero-body .tip{margin-top:24px;padding:16px 0 16px 20px;border-left:3px solid var(--gold);font-size:15px;line-height:1.9}
+.hero-body .tip b{display:block;font-family:"Jost",sans-serif;font-size:12px;letter-spacing:.2em;color:var(--gold);margin-bottom:2px;font-weight:500}
+.price{font-family:"Jost",sans-serif;font-size:32px;font-weight:400;margin-top:24px;letter-spacing:.02em}
+.price small{font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:400;margin-left:4px}
+.btn{display:inline-flex;align-items:center;gap:14px;margin-top:18px;padding:16px 34px;background:var(--navy);color:var(--white);font-size:15px;font-weight:500;letter-spacing:.08em;transition:background .25s}
+.btn::after{content:"";width:22px;height:1px;background:currentColor;transition:width .25s}
+.btn:hover{background:var(--gold)}
+.btn:hover::after{width:32px}
+
+.items{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px}
+.item{display:flex;flex-direction:column}
+.item .ph{position:relative;background:var(--white);margin-bottom:14px;overflow:hidden;aspect-ratio:1/1}
+.item .ph img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.item:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;left:0;top:0;font-family:"Jost",sans-serif;font-size:11px;letter-spacing:.16em;padding:3px 10px;color:var(--white)}
+.tag-men{background:var(--navy)}
+.tag-ladies{background:#B98580}
+.item .brand{font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.nw{white-space:nowrap}
+.item .name{font-size:15px;font-weight:500;line-height:1.6;margin:2px 0 6px}
+.item .point{font-size:13px;line-height:1.8;color:var(--muted);flex:1}
+.item .p{font-family:"Jost",sans-serif;font-size:21px;font-weight:400;margin-top:8px;letter-spacing:.02em}
+.item .p small{font-family:"Noto Sans JP",sans-serif;font-size:12px;margin-left:2px}
+.item:hover .name{color:var(--gold)}
+
+/* 章04：濃紺 */
+.chapter.dark{background:var(--navy);color:#EEEAE2;border-top:none}
+.chapter.dark .ch-title,.chapter.dark .hero-body .name{color:#F7F3EC}
+.chapter.dark .ch-num,.chapter.dark .ch-kicker{color:var(--gold-lt)}
+.chapter.dark .ch-lead{color:#E2DCD1}
+.chapter.dark .hero-body .pick{color:var(--gold-lt);border-color:var(--gold-lt)}
+.chapter.dark .hero-body .pick span{color:#B3B9C6}
+.chapter.dark .hero-body .tip{border-color:var(--gold-lt)}
+.chapter.dark .hero-body .tip b{color:var(--gold-lt)}
+.chapter.dark .hero-body .brand,.chapter.dark .item .brand,.chapter.dark .item .point{color:#B3B9C6}
+.chapter.dark .price,.chapter.dark .item .p{color:#F7F3EC}
+.chapter.dark .btn{background:var(--gold-lt);color:var(--navy)}
+.chapter.dark .btn:hover{background:#E8D3A8}
+.chapter.dark .tag-men{background:var(--gold);}
+.chapter.dark .item:hover .name{color:var(--gold-lt)}
+
+/* 贈る人へ */
+.gift{max-width:1120px;margin:0 auto;padding:120px 56px 40px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.gift-list{border-top:1px solid var(--line)}
+.gift-list dl{display:grid;grid-template-columns:7em 1fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gift-list dt{font-weight:700;color:var(--navy)}
+
+/* ブランドから探す */
+.brands{max-width:1200px;margin:0 auto;padding:100px 56px 110px}
+.brand-list{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.brand-list a{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:92px;padding:16px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(255,255,255,.45);position:relative;transition:background .2s,color .2s}
+.brand-list a .en{font-size:15px;font-weight:500;letter-spacing:.08em}
+.brand-list a small{font-size:12px;color:var(--muted)}
+.brand-list a::after{content:"";position:absolute;right:20px;top:50%;width:14px;height:1px;background:var(--gold);transition:width .25s}
+.brand-list a:hover{background:var(--white);color:var(--gold)}
+.brand-list a:hover::after{width:22px}
+.all-link{display:flex;justify-content:center;align-items:center;gap:14px;margin:48px auto 0;max-width:420px;padding:20px;background:var(--navy);color:var(--white);font-weight:700;font-size:16px;letter-spacing:.08em;transition:background .25s}
+.all-link::after{content:"";width:22px;height:1px;background:currentColor}
+.all-link:hover{background:var(--gold)}
+
+/* まとめ */
+.closing{background:var(--white);padding:0 56px 90px}
+.closing .stripe{height:20px;margin:0 -56px 96px}
+.closing-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end}
+.closing-title{font-size:clamp(26px,3vw,38px);font-weight:700;color:var(--navy);line-height:1.6}
+.closing p{margin-top:22px;font-size:15px}
+.closing-links{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.closing-links a{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:16px;font-weight:500}
+.closing-links a::after{content:"";width:22px;height:1px;background:var(--gold);transition:width .25s}
+.closing-links a:hover{color:var(--gold)}
+.closing-links a:hover::after{width:40px}
+.note{max-width:1120px;margin:56px auto 0;font-size:12px;color:var(--muted);line-height:1.8}
+
+/* 表示アニメーション（控えめなフェードのみ） */
+.js .fade{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.js .fade.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1024px){
+  .items{grid-template-columns:repeat(3,1fr)}
+  .brand-list{grid-template-columns:repeat(3,1fr)}
+}
+
+/* =========================================================
+   スマホ
+   ========================================================= */
+@media (max-width:768px){
+  body{font-size:15px}
+  .pc{display:none}
+  .sp{display:inline}
+
+  .fv-inner{display:flex;flex-direction:column;min-height:auto;padding:0 0 64px;gap:0}
+  .fv-shop{position:static;padding:14px 16px;font-size:12px;letter-spacing:.1em}
+  .fv-visual{width:100%;order:1}
+  .fv-text{order:2;padding:44px 20px 0}
+  .fv-grid{gap:4px}
+  .fv-band{margin-top:4px;height:14px}
+  .fv-caption{display:none}
+  .fv-label{font-size:12px;margin-bottom:16px}
+  .fv-title{font-size:34px;line-height:1.45}
+  .fv-title .small{font-size:16px;margin-top:14px}
+  .fv-lead{margin-top:24px;font-size:15px;line-height:2}
+  .fv-index{grid-template-columns:1fr;margin-top:32px}
+
+  .intro{grid-template-columns:1fr;gap:14px;padding:80px 20px 72px}
+  .intro-label{padding-top:0;font-size:12px}
+  .intro-text{font-size:22px}
+  .intro-sub{margin-top:24px;font-size:15px}
+
+  .howto{padding:72px 20px 80px}
+  .sec-title{font-size:25px}
+  .sec-lead{font-size:15px}
+  .points{grid-template-columns:1fr;margin-top:36px}
+  .point-box,.point-box + .point-box{padding:28px 0 28px;border-left:none;border-bottom:1px solid var(--line)}
+  .point-box h3{font-size:19px}
+
+  .chapter{padding:72px 0 88px}
+  .ch-inner{padding:0 20px}
+  .ch-head{grid-template-columns:1fr;gap:6px;margin-bottom:36px}
+  .ch-num{font-size:80px}
+  .ch-kicker{font-size:13px}
+  .ch-title{font-size:26px}
+  .ch-lead{font-size:15px}
+  .hero-item,.hero-item.reverse{grid-template-columns:1fr;gap:24px;margin-bottom:56px}
+  .hero-item.reverse .hero-photo{order:0}
+  .hero-photo{margin:0 -20px}
+  .hero-body .name{font-size:21px;margin:4px 0 14px}
+  .hero-body .copy{font-size:15px}
+  .price{font-size:28px;margin-top:18px}
+  .btn{display:flex;justify-content:center;width:100%;padding:18px 20px}
+  .items{grid-template-columns:1fr 1fr;gap:28px 14px}
+  .item .name{font-size:14px}
+  .item .point{font-size:12px}
+  .item .p{font-size:19px}
+
+  .gift{grid-template-columns:1fr;gap:32px;padding:80px 20px 20px}
+  .gift-list dl{grid-template-columns:1fr;gap:4px;font-size:14px}
+  .brands{padding:72px 20px 80px}
+  .brand-list{grid-template-columns:1fr 1fr;margin-top:28px}
+  .brand-list a{min-height:76px;padding:12px 14px}
+  .brand-list a .en{font-size:13px;letter-spacing:.04em;padding-right:18px}
+  .brand-list a::after{right:12px;width:10px}
+  .all-link{margin-top:32px}
+  .closing{padding:0 20px 64px}
+  .closing .stripe{margin:0 -20px 72px;height:14px}
+  .closing-inner{grid-template-columns:1fr;gap:36px}
+  .closing-title{font-size:23px}
+  .note{margin-top:40px}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.className+=" js";</script>
+
+<!-- =================== FV =================== -->
+<header class="fv">
+  <div class="fv-inner">
+    <p class="fv-shop">腕時計のななぷれ<span class="pc"> ／ 2027 SPRING</span></p>
+    <div class="fv-text">
+      <p class="fv-label en">MY FIRST WATCH</p>
+      <h1 class="fv-title">
+        <span class="ln">はじめての、</span><span class="ln">自分の一本。</span>
+        <span class="small">成人式・新社会人の腕時計特集</span>
+      </h1>
+      <p class="fv-lead">
+        二十歳の門出に、入社式の朝に。<br>
+        スーツの袖口からのぞく腕時計は、<br class="sp">ちょっと大人になったしるし。<br>
+        はじめての一本から、<br class="sp">長く使える一本まで、<br>予算ごとにまとめました。
+      </p>
+      <nav class="fv-index" aria-label="このページの目次">
+        <a href="#howto"><span class="num">00</span>腕時計の選び方</a>
+        <a href="#u10k"><span class="num">01</span>1万円まで</a>
+        <a href="#u30k"><span class="num">02</span>1万〜3万円</a>
+        <a href="#u60k"><span class="num">03</span>3万〜6万円</a>
+        <a href="#over60k"><span class="num">04</span>6万円から</a>
+        <a href="#brands"><span class="num">05</span>ブランドから探す</a>
+      </nav>
+    </div>
+    <div class="fv-visual">
+      <div class="fv-grid">
+        <a href="https://item.rakuten.co.jp/nanaple/sbtr021/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/seiko-s2/seiko-sbtr.jpg" alt="セイコー セレクション 8Tクロノ" width="640" height="640"></a>
+        <a href="https://item.rakuten.co.jp/nanaple/eg2043-57a/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/kii/eg2043-57a-aa.jpg" alt="シチズン キー スクエア" width="640" height="640"></a>
+        <a href="https://item.rakuten.co.jp/nanaple/mech-szsb-ss/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/seiko4/mech-szsb-ss.jpg" alt="セイコー メカニカル" width="640" height="640"></a>
+        <a href="https://item.rakuten.co.jp/nanaple/xc-special/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/xc/xc-special.jpg" alt="シチズン クロスシー" width="640" height="640"></a>
+      </div>
+      <div class="fv-band stripe" aria-hidden="true"></div>
+      <p class="fv-caption">SEIKO ／ CITIZEN Kii ／ SEIKO MECHANICAL ／ CITIZEN xC</p>
+    </div>
+  </div>
+</header>
+
+<!-- =================== イントロ =================== -->
+<section class="intro fade">
+  <p class="intro-label en">INTRODUCTION</p>
+  <div>
+    <p class="intro-text">
+      スマホで時間は見られるけれど、<br>
+      <em>腕時計がある手もと</em>は、<br class="sp">きちんと見える。
+    </p>
+    <p class="intro-sub">
+      会議中や面接中、人と話しているときにスマホを取り出すのは、少し気がひけるもの。
+      さっと手もとで時間を確かめられる腕時計は、社会人の心強い味方です。
+      成人のお祝いや就職祝いの贈りものとしても、長く使ってもらえるのがうれしいところ。
+    </p>
+  </div>
+</section>
+
+<!-- =================== 選び方 =================== -->
+<section class="howto" id="howto">
+  <div class="howto-inner">
+    <div class="fade">
+      <p class="sec-kicker en">HOW TO CHOOSE</p>
+      <h2 class="sec-title">スーツに合う一本は、<br class="sp">3つで選ぶ。</h2>
+      <p class="sec-lead">迷ったときは、<br class="sp">この3つを目安にしてみてください。</p>
+    </div>
+    <div class="points fade">
+      <div class="point-box">
+        <p class="pn">POINT 01</p>
+        <h3>文字盤は、<br>白・黒・紺。</h3>
+        <p>スーツやジャケットに合わせやすいのは、落ち着いた色の文字盤。<span class="mark">数字や目盛りがすっきりしたもの</span>を選ぶと、きちんとした印象になります。</p>
+        <div class="dials" aria-hidden="true">
+          <span class="dial w"><i></i>白</span><span class="dial b"><i></i>黒</span><span class="dial n"><i></i>紺</span>
+        </div>
+      </div>
+      <div class="point-box">
+        <p class="pn">POINT 02</p>
+        <h3>ベルトは、<br>メタルか革。</h3>
+        <p>メタルベルトは汗や雨に強く、毎日つけても気をつかいません。革ベルトは、やわらかく上品な印象に。<span class="mark">靴やバッグの色とそろえる</span>と、まとまって見えます。</p>
+      </div>
+      <div class="point-box">
+        <p class="pn">POINT 03</p>
+        <h3>ソーラー・電波なら、<br>手間いらず。</h3>
+        <p>光で充電するソーラーなら、電池交換の手間が少なく、電波時計なら時刻合わせも自動です。<span class="mark">忙しい新生活には、手のかからない一本</span>が便利です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================== 01 UNDER ¥10,000 =================== -->
+<section class="chapter" id="u10k">
+  <div class="ch-inner">
+    <div class="ch-head fade">
+      <p class="ch-num en">01</p>
+      <div>
+        <p class="ch-kicker en">UNDER ¥10,000</p>
+        <h2 class="ch-title">1万円までの、<br>はじめての一本。</h2>
+        <p class="ch-lead">成人式のスーツに、入社式の朝に。まずは手ごろな一本から。シンプルな文字盤なら、どんな服にもなじみます。</p>
+      </div>
+    </div>
+    <!-- ITEM（主役）: km1-211-71 -->
+    <div class="hero-item fade">
+      <a class="hero-photo" href="https://item.rakuten.co.jp/nanaple/km1-211-71/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/reguno/km1-211-71.jpg" alt="CITIZEN REGUNO シチズン レグノ ソーラーテック KM1-211-71 ブルー" width="640" height="640" loading="lazy"></a>
+      <div class="hero-body">
+        <p class="pick en">STAFF PICK<span>MEN</span></p>
+        <p class="brand en">CITIZEN REGUNO</p>
+        <h3 class="name">シチズン レグノ ソーラーテック<br>KM1-211-71 ブルー</h3>
+        <p class="copy">光で動くソーラー式で、電池交換の手間が少ないのがうれしいところ。ブルーの文字盤は、紺のスーツとよく合います。</p>
+        <p class="tip"><b>POINT</b>はじめての一本なら、白・黒・紺の文字盤を。スーツの色を選びません。</p>
+        <p class="price">9,600<small>円〜（税込）</small></p>
+        <a class="btn" href="https://item.rakuten.co.jp/nanaple/km1-211-71/">商品ページを見る</a>
+      </div>
+    </div>
+    <div class="items fade">
+      <!-- ITEM: CASIO mtp-1370d-7a2vdf -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/mtp-1370d-7a2vdf/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/casio13/mtp-1370d-7a2vdf.jpg" alt="CASIO スタンダード MTP-1370D" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">CASIO</p>
+        <p class="name">スタンダード <span class="nw">MTP-1370D</span></p>
+        <p class="point">細身の針と、すっきりしたメタルベルト。</p>
+        <p class="p">6,680<small>円</small></p>
+      </a>
+      <!-- ITEM: CITIZEN REGUNO rs25-0033b -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/rs25-0033b/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/citizen2/rs25-0033b.jpg" alt="CITIZEN REGUNO ソーラーテック RS25-0033B" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">CITIZEN REGUNO</p>
+        <p class="name">ソーラーテック <span class="nw">RS25-0033B</span></p>
+        <p class="point">くせのない丸型。ソーラー式。</p>
+        <p class="p">7,900<small>円</small></p>
+      </a>
+      <!-- ITEM: CASIO ltp-v005d -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/ltp-v005d/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/casio13/ltp-v005d-a.jpg" alt="CASIO LTP-V005D" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CASIO</p>
+        <p class="name"><span class="nw">LTP-V005D</span></p>
+        <p class="point">小ぶりな顔で、手首がすっきり。色が選べます。</p>
+        <p class="p">3,580<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN REGUNO rs26-0031c -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/rs26-0031c/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/citizen2/rs26-0031c.jpg" alt="CITIZEN REGUNO ソーラーテック RS26-0031C" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN REGUNO</p>
+        <p class="name">ソーラーテック <span class="nw">RS26-0031C</span></p>
+        <p class="point">華奢なつくりの、ソーラー式。</p>
+        <p class="p">7,900<small>円</small></p>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- =================== 02 ¥10,000 – ¥30,000 =================== -->
+<section class="chapter" id="u30k">
+  <div class="ch-inner">
+    <div class="ch-head fade">
+      <p class="ch-num en">02</p>
+      <div>
+        <p class="ch-kicker en">¥10,000 – ¥30,000</p>
+        <h2 class="ch-title">毎日つけるなら、<br>1万〜3万円。</h2>
+        <p class="ch-lead">通勤にも、休日にも。毎日つけても安心な、ソーラーや電波ソーラーの一本がそろう価格帯です。</p>
+      </div>
+    </div>
+    <!-- ITEM（主役）: sbtr021 -->
+    <div class="hero-item reverse fade">
+      <a class="hero-photo" href="https://item.rakuten.co.jp/nanaple/sbtr021/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/seiko-s2/seiko-sbtr.jpg" alt="SEIKO SELECTION セイコー セレクション 8Tクロノ SBTR" width="640" height="640" loading="lazy"></a>
+      <div class="hero-body">
+        <p class="pick en">STAFF PICK<span>MEN</span></p>
+        <p class="brand en">SEIKO SELECTION</p>
+        <h3 class="name">セイコー セレクション<br>8Tクロノ SBTR</h3>
+        <p class="copy">レビュー780件以上の、ななぷれの定番クロノグラフ。文字盤とベルトの色の組み合わせから選べるので、スーツの色に合わせて選べます。</p>
+        <p class="tip"><b>POINT</b>クロノグラフは、白か黒の文字盤ならビジネスでも落ち着いて見えます。</p>
+        <p class="price">26,000<small>円〜（税込）</small></p>
+        <a class="btn" href="https://item.rakuten.co.jp/nanaple/sbtr021/">商品ページを見る</a>
+      </div>
+    </div>
+    <div class="items fade">
+      <!-- ITEM: CITIZEN COLLECTION bm6770-51g -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/bm6770-51g/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/citizen-c/bm6770-51g.jpg" alt="CITIZEN COLLECTION エコ・ドライブ BM6770-51G" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">CITIZEN COLLECTION</p>
+        <p class="name">エコ・ドライブ <span class="nw">BM6770-51G</span></p>
+        <p class="point">日本製のソーラー。黒文字盤のメタルベルト。</p>
+        <p class="p">18,480<small>円〜</small></p>
+      </a>
+      <!-- ITEM: SEIKO SELECTION seiko-sbth -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/seiko-sbth/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/seiko-s2/seiko-sbth.jpg" alt="SEIKO SELECTION Sシリーズ SBTH" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">SEIKO SELECTION</p>
+        <p class="name">Sシリーズ SBTH</p>
+        <p class="point">日付と曜日が見える、デイデイト。</p>
+        <p class="p">21,120<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN REGUNO ks3-115-50 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/ks3-115-50/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/reguno/ks3-115-50.jpg" alt="CITIZEN REGUNO 電波ソーラー KS3-115-50" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">CITIZEN REGUNO</p>
+        <p class="name">電波ソーラー <span class="nw">KS3-115-50</span></p>
+        <p class="point">時刻合わせいらずの電波ソーラー。革ベルト。</p>
+        <p class="p">21,560<small>円</small></p>
+      </a>
+      <!-- ITEM: CITIZEN COLLECTION bv1120-15l -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/bv1120-15l/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/citizen-c/bv1120-15l.jpg" alt="CITIZEN COLLECTION エコ・ドライブ BV1120-15L" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">CITIZEN COLLECTION</p>
+        <p class="name">エコ・ドライブ <span class="nw">BV1120-15L</span></p>
+        <p class="point">ネイビーの文字盤に、黒の革ベルト。</p>
+        <p class="p">25,410<small>円</small></p>
+      </a>
+      <!-- ITEM: CITIZEN wicca kh9-965-91 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/kh9-965-91/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/wicca/kh9-965-91.jpg" alt="CITIZEN wicca ソーラー KH9-965-91" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN wicca</p>
+        <p class="name">ソーラー <span class="nw">KH9-965-91</span></p>
+        <p class="point">ピンクゴールドの、やさしい色合い。</p>
+        <p class="p">14,630<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN wicca kh3-525-90 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/kh3-525-90/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/wicca/kh3-525-90.jpg" alt="CITIZEN wicca ソーラー KH3-525-90" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN wicca</p>
+        <p class="name">ソーラー <span class="nw">KH3-525-90</span></p>
+        <p class="point">ベージュの革ベルトで、やわらかい印象に。</p>
+        <p class="p">15,400<small>円</small></p>
+      </a>
+      <!-- ITEM: CITIZEN COLLECTION fra36-2432 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/fra36-2432/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/citizen3/fra36-2432.jpg" alt="CITIZEN COLLECTION ソーラー FRA36-2432" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN COLLECTION</p>
+        <p class="name">ソーラー <span class="nw">FRA36-2432</span></p>
+        <p class="point">白い文字盤の、きれいめな一本。</p>
+        <p class="p">16,940<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN Kii eg2043-57a -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/eg2043-57a/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/kii/eg2043-57a-aa.jpg" alt="CITIZEN Kii スクエア エコ・ドライブ" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN Kii</p>
+        <p class="name">スクエア エコ・ドライブ</p>
+        <p class="point">四角い顔で、手もとをきちんと。</p>
+        <p class="p">29,700<small>円〜</small></p>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- =================== 03 ¥30,000 – ¥60,000 =================== -->
+<section class="chapter" id="u60k">
+  <div class="ch-inner">
+    <div class="ch-head fade">
+      <p class="ch-num en">03</p>
+      <div>
+        <p class="ch-kicker en">¥30,000 – ¥60,000</p>
+        <h2 class="ch-title">少し背伸びして、<br>3万〜6万円。</h2>
+        <p class="ch-lead">自動巻きや電波ソーラーのクロノグラフなど、つくりにこだわった一本へ。成人のお祝いや、就職祝いの贈りものにも。</p>
+      </div>
+    </div>
+    <!-- ITEM（主役）: mech-szsb-ss -->
+    <div class="hero-item fade">
+      <a class="hero-photo" href="https://item.rakuten.co.jp/nanaple/mech-szsb-ss/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/seiko4/mech-szsb-ss.jpg" alt="SEIKO MECHANICAL セイコー メカニカル 自動巻き SZSB" width="640" height="640" loading="lazy"></a>
+      <div class="hero-body">
+        <p class="pick en">STAFF PICK<span>MEN</span></p>
+        <p class="brand en">SEIKO MECHANICAL</p>
+        <h3 class="name">セイコー メカニカル<br>自動巻き SZSB</h3>
+        <p class="copy">ゼンマイで動く、機械式の腕時計。腕の動きで巻き上がるので、毎日つけるほど調子よく動きます。レビュー330件以上のネット流通限定モデルです。</p>
+        <p class="tip"><b>POINT</b>機械式は、裏ぶたから動きが見えるものも。長く大切に使いたい人に。</p>
+        <p class="price">58,300<small>円（税込）</small></p>
+        <a class="btn" href="https://item.rakuten.co.jp/nanaple/mech-szsb-ss/">商品ページを見る</a>
+      </div>
+    </div>
+    <div class="items fade">
+      <!-- ITEM: HAMILTON h38411183 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/h38411183/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/watch11/h38411183.jpg" alt="HAMILTON ジャズマスター H38411183" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">HAMILTON</p>
+        <p class="name">ジャズマスター <span class="nw">H38411183</span></p>
+        <p class="point">小さな秒針がのぞく、品のある顔立ち。</p>
+        <p class="p">55,800<small>円</small></p>
+      </a>
+      <!-- ITEM: ORIENT rn-ap0105y -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/rn-ap0105y/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/orient4/rn-ap0105y.jpg" alt="ORIENT バンビーノ 自動巻き RN-AP0105Y" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">ORIENT</p>
+        <p class="name">バンビーノ 自動巻き <span class="nw">RN-AP0105Y</span></p>
+        <p class="point">アイボリーの文字盤に、ブラウンの革。</p>
+        <p class="p">31,570<small>円</small></p>
+      </a>
+      <!-- ITEM: SEIKO SELECTION seiko-sbpy -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/seiko-sbpy/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/seiko-s2/seiko-sbpy-a.jpg" alt="SEIKO SELECTION ソーラー クロノグラフ SBPY" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">SEIKO SELECTION</p>
+        <p class="name">ソーラー クロノグラフ SBPY</p>
+        <p class="point">グレー・ネイビー・黒から選べます。</p>
+        <p class="p">39,600<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN COLLECTION as1064-53e -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/as1064-53e/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/citizen-c2/as1064-53e.jpg" alt="CITIZEN COLLECTION 電波ソーラー AS1064-53E" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">CITIZEN COLLECTION</p>
+        <p class="name">電波ソーラー <span class="nw">AS1064-53E</span></p>
+        <p class="point">ペアモデルもある、黒文字盤の一本。</p>
+        <p class="p">34,650<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN xC xc-special -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/xc-special/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/xc/xc-special.jpg" alt="CITIZEN xC 電波ソーラー 小さい文字盤" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN xC</p>
+        <p class="name">電波ソーラー 小さい文字盤</p>
+        <p class="point">小ぶりでも電波ソーラー。</p>
+        <p class="p">50,050<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN L em1166-01z -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/em1166-01z/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/citizen-l/em1166-01z.jpg" alt="CITIZEN L ROUND Collection EM1166-01Z" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN L</p>
+        <p class="name">ROUND Collection <span class="nw">EM1166-01Z</span></p>
+        <p class="point">グレーの文字盤に、細い革ベルト。</p>
+        <p class="p">47,300<small>円</small></p>
+      </a>
+      <!-- ITEM: COACH 14503462 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/14503462/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/coach3/coach-preston-a.jpg" alt="COACH プレストン セラミック" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">COACH</p>
+        <p class="name">プレストン セラミック</p>
+        <p class="point">小さめの丸い顔。色が選べます。</p>
+        <p class="p">32,000<small>円〜</small></p>
+      </a>
+      <!-- ITEM: CITIZEN Kii eg7043-50w -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/eg7043-50w/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/kii/eg7043-50w-a.jpg" alt="CITIZEN Kii エコ・ドライブ EG7043" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN Kii</p>
+        <p class="name">エコ・ドライブ <span class="nw">EG7043</span></p>
+        <p class="point">白いシェルの文字盤が、やさしく光ります。</p>
+        <p class="p">27,500<small>円〜</small></p>
+      </a>
+    </div>
+  </div>
+</section>
+<!-- =================== 04 OVER ¥60,000 =================== -->
+<section class="chapter dark" id="over60k">
+  <div class="ch-inner">
+    <div class="ch-head fade">
+      <p class="ch-num en">04</p>
+      <div>
+        <p class="ch-kicker en">OVER ¥60,000</p>
+        <h2 class="ch-title">長く使う、<br>人生の節目の一本。</h2>
+        <p class="ch-lead">二十歳の記念に、社会人になった自分へ。何年たっても手放したくない、とっておきの一本を。</p>
+      </div>
+    </div>
+    <!-- ITEM（主役）: sbxy053 -->
+    <div class="hero-item reverse fade">
+      <a class="hero-photo" href="https://item.rakuten.co.jp/nanaple/sbxy053/"><img src="https://image.rakuten.co.jp/nanaple/cabinet/astron/sbxy053-a.jpg" alt="SEIKO ASTRON セイコー アストロン ネクスター SBXY053 ネイビー" width="640" height="640" loading="lazy"></a>
+      <div class="hero-body">
+        <p class="pick en">STAFF PICK<span>MEN</span></p>
+        <p class="brand en">SEIKO ASTRON</p>
+        <h3 class="name">セイコー アストロン ネクスター<br>SBXY053 ネイビー</h3>
+        <p class="copy">日本製の電波ソーラーで、軽いチタン素材。時刻合わせも電池交換も気にせず、毎日のスーツに合わせられます。深いネイビーの文字盤が、手もとを引きしめます。</p>
+        <p class="tip"><b>POINT</b>節目の一本は、毎日つけられるシンプルな顔を選ぶと長く使えます。</p>
+        <p class="price">158,400<small>円（税込）</small></p>
+        <a class="btn" href="https://item.rakuten.co.jp/nanaple/sbxy053/">商品ページを見る</a>
+      </div>
+    </div>
+    <div class="items fade">
+      <!-- ITEM: HAMILTON h24411232 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/h24411232/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/hamilton/h24411232.jpg" alt="HAMILTON ベンチュラ H24411232" width="640" height="640" loading="lazy"><span class="tag tag-men">MEN</span></div>
+        <p class="brand en">HAMILTON</p>
+        <p class="name">ベンチュラ <span class="nw">H24411232</span></p>
+        <p class="point">三角形のケースが目を引く、ハミルトンの名作。</p>
+        <p class="p">125,800<small>円</small></p>
+      </a>
+      <!-- ITEM: SEIKO LUKIA ssvw212 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/ssvw212/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/lukia2/ssvw212.jpg" alt="SEIKO LUKIA Grow 電波ソーラー SSVW212" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">SEIKO LUKIA</p>
+        <p class="name">Grow 電波ソーラー <span class="nw">SSVW212</span></p>
+        <p class="point">日本製。黒の革ベルトで、きちんと感を。</p>
+        <p class="p">62,480<small>円</small></p>
+      </a>
+      <!-- ITEM: CITIZEN xC es9496-64w -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/es9496-64w/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/xc/es9496-64w.jpg" alt="CITIZEN xC サクラピンク ES9496-64W" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">CITIZEN xC</p>
+        <p class="name">サクラピンク <span class="nw">ES9496-64W</span></p>
+        <p class="point">チタンの電波ソーラー。やわらかな桜色。</p>
+        <p class="p">79,200<small>円〜</small></p>
+      </a>
+      <!-- ITEM: GUCCI ya015560 -->
+      <a class="item" href="https://item.rakuten.co.jp/nanaple/ya015560/">
+        <div class="ph"><img src="https://image.rakuten.co.jp/nanaple/cabinet/gucci2/gucci-1500.jpg" alt="GUCCI 1500 ダイヤモンド" width="640" height="640" loading="lazy"><span class="tag tag-ladies">LADIES</span></div>
+        <p class="brand en">GUCCI</p>
+        <p class="name">1500 ダイヤモンド</p>
+        <p class="point">バングルのような、細いブレス。</p>
+        <p class="p">60,800<small>円</small></p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =================== 贈る人へ =================== -->
+<section class="gift fade">
+  <div>
+    <p class="sec-kicker en">FOR GIFT</p>
+    <h2 class="sec-title">お祝いに<br>贈るなら。</h2>
+    <p class="sec-lead">成人のお祝いや就職祝いは、本人が毎日使えるものを。贈る相手やシーンに合わせて、目安にしてください。</p>
+  </div>
+  <div class="gift-list">
+    <dl><dt>成人のお祝い</dt><dd>はじめての一本なら、02の1万〜3万円が選びやすい価格帯。記念に残るものにしたいなら、<br class="sp">03・04の価格帯から。</dd></dl>
+    <dl><dt>就職のお祝い</dt><dd>毎日スーツに合わせるので、ソーラーや電波ソーラーの手間いらずな一本がおすすめです。</dd></dl>
+    <dl><dt>自分へのごほうび</dt><dd>初任給やボーナスで、少し背伸びした一本を。自動巻きは、長く使うほど愛着がわきます。</dd></dl>
+  </div>
+</section>
+
+<!-- =================== ブランドから探す =================== -->
+<section class="brands" id="brands">
+  <div class="fade">
+    <p class="sec-kicker en">BRAND</p>
+    <h2 class="sec-title">ブランドから探す</h2>
+    <p class="sec-lead">気になるブランドがあれば、こちらからどうぞ。</p>
+  </div>
+  <div class="brand-list fade">
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%82%BB%E3%82%A4%E3%82%B3%E3%83%BC/?sid=239356"><span class="en">SEIKO</span><small>セイコー</small></a>
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%82%B7%E3%83%81%E3%82%BA%E3%83%B3/?sid=239356"><span class="en">CITIZEN</span><small>シチズン</small></a>
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%82%AB%E3%82%B7%E3%82%AA/?sid=239356"><span class="en">CASIO</span><small>カシオ</small></a>
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%83%8F%E3%83%9F%E3%83%AB%E3%83%88%E3%83%B3/?sid=239356"><span class="en">HAMILTON</span><small>ハミルトン</small></a>
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%82%AA%E3%83%AA%E3%82%A8%E3%83%B3%E3%83%88/?sid=239356"><span class="en">ORIENT</span><small>オリエント</small></a>
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%82%AF%E3%83%AD%E3%82%B9%E3%82%B7%E3%83%BC/?sid=239356"><span class="en">CITIZEN xC</span><small>クロスシー</small></a>
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%82%B7%E3%83%81%E3%82%BA%E3%83%B3%20%E3%82%AD%E3%83%BC/?sid=239356"><span class="en">CITIZEN Kii</span><small>シチズン キー</small></a>
+      <a href="https://search.rakuten.co.jp/search/mall/%E3%83%AB%E3%82%AD%E3%82%A2/?sid=239356"><span class="en">SEIKO LUKIA</span><small>ルキア</small></a>
+  </div>
+  <a class="all-link" href="https://search.rakuten.co.jp/search/mall/?sid=239356">すべての腕時計を見る</a>
+</section>
+
+<!-- =================== まとめ =================== -->
+<footer class="closing">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="closing-inner fade">
+    <div>
+      <p class="closing-title">新しい毎日を、<br>新しい腕時計と。</p>
+      <p>スーツに袖を通す日が、少し楽しみになるように。<br>あなたらしい一本を見つけてください。</p>
+    </div>
+    <nav class="closing-links" aria-label="予算から選ぶ">
+      <a href="#u10k">1万円まで</a>
+      <a href="#u30k">1万〜3万円</a>
+      <a href="#u60k">3万〜6万円</a>
+      <a href="#over60k">6万円から</a>
+    </nav>
+  </div>
+  <p class="note">※価格は2026年12月14日時点の税込価格です。「〜」はモデルや色によって価格が異なる商品です。<br>※在庫には限りがあります。売り切れの場合はご容赦ください。<br>※商品の写真は、実際の色味と多少異なる場合があります。</p>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.fade');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -10% 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
